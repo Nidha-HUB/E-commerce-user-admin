@@ -1,0 +1,525 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "Hair Styling cream",
+      "description": "A two-piece hair styling set featuring a volume mousse and finishing spray, designed to help create fuller-looking styles with a polished finish.",
+      "price": 1899,
+      "category": "haircare",
+      "image": "product-15.jpg",
+      "stock": 22,
+      "rating": 4.6
+    },
+    {
+      "id": "2",
+      "name": "Rare beauty liptint",
+      "description": "A rose-gold and blush-toned curling iron for creating soft curls and waves. Check the product specification and voltage before use.",
+      "price": 2499,
+      "category": "Makeup",
+      "image": "product-02.jpg",
+      "stock": 3,
+      "rating": 4.5
+    },
+    {
+      "id": "3",
+      "name": "Centella Hair Styling Cream",
+      "description": "A sleekly packaged hair styling cream for everyday styling and finishing.",
+      "price": 799,
+      "category": "Haircare",
+      "image": "product-09.jpg",
+      "stock": 15,
+      "rating": 4.3
+    },
+    {
+      "id": "4",
+      "name": "cute BO Earings",
+      "description": "A collection-style antitarnish beautifull earing.",
+      "price": 999,
+      "category": "Jewellery",
+      "image": "product-03.jpg",
+      "stock": 18,
+      "rating": 4.4
+    },
+    {
+      "id": "5",
+      "name": "AntiTarnish Earings",
+      "description": "A warm latte-toned lip oil with a glossy finish, suitable for adding shine to the lips.",
+      "price": 1199,
+      "category": "Jewellery",
+      "image": "product-05.jpg",
+      "stock": 12,
+      "rating": 4.6
+    },
+    {
+      "id": "6",
+      "name": "AntiTarnish necklace",
+      "description": "A coconut-themed overnight lip care pack designed to moisturize and condition lips while you sleep.",
+      "price": 899,
+      "category": "Jewellery",
+      "image": "product-06.jpg",
+      "stock": 16,
+      "rating": 4.5
+    },
+    {
+      "id": "7",
+      "name": "AntiTarnish ringset",
+      "description": "A two-piece amber-toned skincare set. Refer to the actual packaging for ingredients and usage details.",
+      "price": 1599,
+      "category": "Jewellery",
+      "image": "product-11.jpg",
+      "stock": 10,
+      "rating": 4.4
+    },
+    {
+      "id": "8",
+      "name": "Gisou Lip Oil",
+      "description": "A honey-inspired lip oil with a glossy finish for a nourished-looking lip appearance.",
+      "price": 1499,
+      "category": "Makeup",
+      "image": "product-01.jpg",
+      "stock": 12,
+      "rating": 4.7
+    },
+    {
+      "id": "9",
+      "name": "SHEGLAM Liquid Blush",
+      "description": "A rosy liquid blush with a soft, radiant finish for adding a natural-looking flush to the cheeks.",
+      "price": 599,
+      "category": "Makeup",
+      "image": "product-21.jpg",
+      "stock": 20,
+      "rating": 4.5
+    },
+    {
+      "id": "10",
+      "name": "Amber Face Serum",
+      "description": "An amber bottle dropper serum for a skincare routine. Check the product label for its ingredients and skin suitability.",
+      "price": 1299,
+      "category": "Skincare",
+      "image": "product-10.jpg",
+      "stock": 12,
+      "rating": 4.4
+    },
+    {
+      "id": "11",
+      "name": "Gold Necklace",
+      "description": "A delicate layered necklace design with fine chains for an understated everyday look.",
+      "price": 899,
+      "category": "Jewellery",
+      "image": "product-07.jpg",
+      "stock": 14,
+      "rating": 4.5
+    },
+    {
+      "id": "12",
+      "name": "Lipstick yoyo ",
+      "description": "A set of minimalist gold-tone rings that can be worn together or separately.",
+      "price": 799,
+      "category": "Makeup",
+      "image": "product-12.jpg",
+      "stock": 18,
+      "rating": 4.4
+    },
+    {
+      "id": "13",
+      "name": "gison lipOil",
+      "description": "A simple gold-tone ring with a clean, understated design.",
+      "price": 499,
+      "category": "Skincare",
+      "image": "product-13.jpg",
+      "stock": 20,
+      "rating": 4.3
+    },
+    {
+      "id": "14",
+      "name": "latte LipOil",
+      "description": "A gold-tone necklace featuring a green teardrop-style pendant.",
+      "price": 999,
+      "category": "Skincare",
+      "image": "product-14.jpg",
+      "stock": 12,
+      "rating": 4.6
+    },
+    {
+      "id": "15",
+      "name": "Classic Gold and Blue Watch",
+      "description": "A gold-tone wristwatch with a dark blue dial and matching metal bracelet.",
+      "price": 1799,
+      "category": "Watches",
+      "image": "product-08.jpg",
+      "stock": 7,
+      "rating": 4.5
+    },
+    {
+      "id": "16",
+      "name": "Lip sleepPack",
+      "description": "A fine-chain necklace featuring a small geometric pendant for a subtle look.",
+      "price": 899,
+      "category": "Skincare",
+      "image": "product-16.jpg",
+      "stock": 14,
+      "rating": 4.4
+    },
+    {
+      "id": "17",
+      "name": "Blemish LipBalm",
+      "description": "A pair of delicate gold-tone bow-shaped stud earrings.",
+      "price": 399,
+      "category": "Skincare",
+      "image": "product-17.jpg",
+      "stock": 20,
+      "rating": 4.5
+    },
+    {
+      "id": "18",
+      "name": "Sculptural Gold Necklace",
+      "description": "A pair of polished gold-tone earrings with a modern sculptural shape.",
+      "price": 599,
+      "category": "Jewellery",
+      "image": "product-18.jpg",
+      "stock": 16,
+      "rating": 4.4
+    },
+    {
+      "id": "19",
+      "name": "Tortoiseshell Sunglasses",
+      "description": "A pair of brown tortoiseshell-style sunglasses with a classic frame silhouette.",
+      "price": 799,
+      "category": "Jewellery",
+      "image": "product-04.jpg",
+      "stock": 10,
+      "rating": 4.3
+    },
+    {
+      "id": "20",
+      "name": "Burgundy Dial Gold Watch",
+      "description": "A gold-tone wristwatch featuring a burgundy dial and a matching metal bracelet.",
+      "price": 1899,
+      "category": "Watches",
+      "image": "product-23.jpg",
+      "stock": 8,
+      "rating": 4.6
+    },
+    {
+      "id": "21",
+      "name": "Gold Pendant Necklace – Green Stone",
+      "description": "A gold-tone chain necklace with a green-toned stone-style pendant.",
+      "price": 999,
+      "category": "Jewellery",
+      "image": "product-20.jpg",
+      "stock": 12,
+      "rating": 4.5
+    },
+    {
+      "id": "22",
+      "name": "Elegant gold rings",
+      "description": "A minimalist gold-tone jewellery design for adding a subtle accent to everyday outfits.",
+      "price": 499,
+      "category": "Jewellery",
+      "image": "product-22.jpg",
+      "stock": 15,
+      "rating": 4.2
+    },
+    {
+      "id": "23",
+      "name": "Haircare Styling Essentials Visual",
+      "description": "A haircare product visual featuring styling essentials. The image appears to show a campaign/product arrangement rather than a single item.",
+      "price": 1499,
+      "category": "Haircare",
+      "image": "product-19.jpg",
+      "stock": 10,
+      "rating": 4.3
+    }
+  ],
+  "users": [
+    {
+      "name": "nidha",
+      "email": "n79783088@gmail.com",
+      "password": "nidha@nidha",
+      "id": "shGUta_f2ic"
+    },
+    {
+      "name": "naja",
+      "email": "naja@gmail.com",
+      "password": "naja@naja",
+      "id": "ELaTJhHgVyc"
+    },
+    {
+      "name": "nidha",
+      "email": "n79783088@gmail.com",
+      "password": "nidha@nidha",
+      "id": "Kav-yxBxnPo"
+    },
+    {
+      "name": "nidha",
+      "email": "n79783088@gmail.com",
+      "password": "nidha@nidha",
+      "id": "TbudJqcuoWg"
+    }
+  ],
+  "orders": [
+    {
+      "userId": "shGUta_f2ic",
+      "customerName": "shahma",
+      "email": "n79783088@gmail.com",
+      "phone": "7012425101",
+      "address": "02 Neospace, KINFRA TECHNO INDUSTRIAL PARK\nKakkanchery",
+      "city": "Chelambra, Kozhikode",
+      "pincode": "673635",
+      "items": [
+        {
+          "id": "2",
+          "name": "Rare beauty liptint",
+          "image": "/src/assets/products/product-02.jpg",
+          "price": 2499,
+          "quantity": 1
+        }
+      ],
+      "totalPrice": 2499,
+      "status": "Placed",
+      "createdAt": "2026-11-26T13:08:21.476Z",
+      "id": "FAuMANyqZJk"
+    },
+    {
+      "userId": "shGUta_f2ic",
+      "customerName": "najiya",
+      "email": "dralexy007@gmail.com",
+      "phone": "7012425101",
+      "address": "02 Neospace, KINFRA TECHNO INDUSTRIAL PARK\nKakkanchery",
+      "city": "Chelambra, Kozhikode",
+      "pincode": "673635",
+      "items": [
+        {
+          "id": "5",
+          "name": "AntiTarnish Earings",
+          "image": "/src/assets/products/product-05.jpg",
+          "price": 1199,
+          "quantity": 1
+        },
+        {
+          "id": "2",
+          "name": "Rare beauty liptint",
+          "image": "/src/assets/products/product-02.jpg",
+          "price": 2499,
+          "quantity": 1
+        },
+        {
+          "id": "1",
+          "name": "Hair Styling cream",
+          "image": "/src/assets/products/product-15.jpg",
+          "price": 1899,
+          "quantity": 1
+        },
+        {
+          "id": "3",
+          "name": "Minimal Hair Styling Cream",
+          "image": "/src/assets/products/product-09.jpg",
+          "price": 799,
+          "quantity": 1
+        }
+      ],
+      "totalPrice": 6396,
+      "status": "Placed",
+      "createdAt": "2026-11-26T13:14:56.824Z",
+      "id": "gemxVjcEYTA"
+    },
+    {
+      "userId": "shGUta_f2ic",
+      "customerName": "neja",
+      "email": "dralexy007@gmail.com",
+      "phone": "7012425101",
+      "address": "02 Neospace, KINFRA TECHNO INDUSTRIAL PARK\nKakkanchery",
+      "city": "Chelambra, Kozhikode",
+      "pincode": "673635",
+      "items": [
+        {
+          "id": "2",
+          "name": "Rare beauty liptint",
+          "image": "/src/assets/products/product-02.jpg",
+          "price": 2499,
+          "quantity": 2
+        }
+      ],
+      "totalPrice": 4998,
+      "status": "Placed",
+      "createdAt": "2026-11-26T15:57:27.763Z",
+      "id": "0fLoVFiKRQU"
+    },
+    {
+      "userId": "shGUta_f2ic",
+      "customerName": "asif",
+      "email": "n79783088@gmail.com",
+      "phone": "7012425101",
+      "address": "02 Neospace, KINFRA TECHNO INDUSTRIAL PARK\nKakkanchery",
+      "city": "Chelambra, Kozhikode",
+      "pincode": "673635",
+      "items": [
+        {
+          "id": "1",
+          "name": "Hair Styling cream",
+          "image": "/src/assets/products/product-15.jpg",
+          "price": 1899,
+          "quantity": 2
+        }
+      ],
+      "totalPrice": 3798,
+      "status": "Placed",
+      "createdAt": "2026-11-27T04:46:30.656Z",
+      "id": "rApu35OJ7pE"
+    },
+    {
+      "userId": "shGUta_f2ic",
+      "customerName": "asif",
+      "email": "n79783088@gmail.com",
+      "phone": "7012425101",
+      "address": "02 Neospace, KINFRA TECHNO INDUSTRIAL PARK\nKakkanchery",
+      "city": "Chelambra, Kozhikode",
+      "pincode": "673635",
+      "items": [
+        {
+          "id": "1",
+          "name": "Hair Styling cream",
+          "image": "/src/assets/products/product-15.jpg",
+          "price": 1899,
+          "quantity": 2
+        }
+      ],
+      "totalPrice": 3798,
+      "status": "Placed",
+      "createdAt": "2026-11-27T04:46:37.669Z",
+      "id": "jENp3mP8VGY"
+    },
+    {
+      "userId": "shGUta_f2ic",
+      "customerName": "asif",
+      "email": "n79783088@gmail.com",
+      "phone": "7012425101",
+      "address": "02 Neospace, KINFRA TECHNO INDUSTRIAL PARK\nKakkanchery",
+      "city": "Chelambra, Kozhikode",
+      "pincode": "673635",
+      "items": [
+        {
+          "id": "1",
+          "name": "Hair Styling cream",
+          "image": "/src/assets/products/product-15.jpg",
+          "price": 1899,
+          "quantity": 2
+        }
+      ],
+      "totalPrice": 3798,
+      "status": "Placed",
+      "createdAt": "2026-11-27T04:48:48.752Z",
+      "id": "nDgEzc_mwss"
+    },
+    {
+      "userId": "shGUta_f2ic",
+      "customerName": "nidha",
+      "email": "n79783088@gmail.com",
+      "phone": "7012425101",
+      "address": "02 Neospace, KINFRA TECHNO INDUSTRIAL PARK\nKakkanchery",
+      "city": "Chelambra, Kozhikode",
+      "pincode": "673635",
+      "items": [
+        {
+          "id": "2",
+          "name": "Rare beauty liptint",
+          "image": "/src/assets/products/product-02.jpg",
+          "price": 2499,
+          "quantity": 2
+        }
+      ],
+      "totalPrice": 4998,
+      "status": "Placed",
+      "createdAt": "2026-11-27T04:50:06.249Z",
+      "id": "ws1AlCo-Tz4"
+    },
+    {
+      "userId": "shGUta_f2ic",
+      "customerName": "nidha",
+      "email": "naja@gmail.com",
+      "phone": "7012425101",
+      "address": "02 Neospace, KINFRA TECHNO INDUSTRIAL PARK\nKakkanchery",
+      "city": "Chelambra, Kozhikode",
+      "pincode": "673635",
+      "items": [
+        {
+          "id": "1",
+          "name": "Hair Styling cream",
+          "image": "/src/assets/products/product-15.jpg",
+          "price": 1899,
+          "quantity": 10
+        }
+      ],
+      "totalPrice": 18990,
+      "status": "Placed",
+      "createdAt": "2026-11-27T04:53:18.314Z",
+      "id": "UMLHjLtegsM"
+    },
+    {
+      "userId": "shGUta_f2ic",
+      "customerName": "nidha",
+      "email": "n79783088@gmail.com",
+      "phone": "7012425101",
+      "address": "02 Neospace, KINFRA TECHNO INDUSTRIAL PARK\nKakkanchery",
+      "city": "Chelambra, Kozhikode",
+      "pincode": "673635",
+      "items": [
+        {
+          "id": "5",
+          "name": "AntiTarnish Earings",
+          "image": "/src/assets/products/product-05.jpg",
+          "price": 1199,
+          "quantity": 1
+        }
+      ],
+      "totalPrice": 1199,
+      "status": "Placed",
+      "createdAt": "2026-11-27T09:56:03.742Z",
+      "id": "vObfHLbUcGY"
+    },
+    {
+      "userId": "shGUta_f2ic",
+      "customerName": "ertyui",
+      "email": "sdfghjkl@gmail.com",
+      "phone": "1234567890",
+      "address": "sdfghnm",
+      "city": "sdfgh",
+      "pincode": "123456",
+      "items": [
+        {
+          "id": "2",
+          "name": "Rare beauty liptint",
+          "image": "/src/assets/products/product-02.jpg",
+          "price": 2499,
+          "quantity": 3
+        },
+        {
+          "id": "5",
+          "name": "AntiTarnish Earings",
+          "image": "/src/assets/products/product-05.jpg",
+          "price": 1199,
+          "quantity": 1
+        },
+        {
+          "id": "11",
+          "name": "Gold Necklace",
+          "image": "/src/assets/products/product-07.jpg",
+          "price": 899,
+          "quantity": 1
+        },
+        {
+          "id": "15",
+          "name": "Classic Gold and Blue Watch",
+          "image": "/src/assets/products/product-08.jpg",
+          "price": 1799,
+          "quantity": 1
+        }
+      ],
+      "totalPrice": 11394,
+      "status": "Placed",
+      "createdAt": "2026-12-01T08:54:52.621Z",
+      "id": "kIIsasYmY_4"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
