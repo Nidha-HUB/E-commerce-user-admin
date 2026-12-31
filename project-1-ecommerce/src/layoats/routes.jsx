@@ -13,6 +13,14 @@ import Checkout from "../pages/checkoutPage.jsx";
 import OrderSuccess from "../pages/orderPages.jsx";
 import Orders from "../pages/ordershowpages.jsx";
 import ProtectedRoute from "./protectedRoutes.jsx";
+import PublicRoute from "./PublicRoute.jsx";
+import NotFound from "../pages/noteFoundPage.jsx";
+import AdminLogin from "../pages/AdminLogin";
+import AdminProtectedRoute from "./AdminProtectedRoute";
+import AdminDashboard from "../pages/AdminDashboard.jsx";
+import AdminProducts from "../pages/AdminProductsPage.jsx";
+import AdminUsers from "../pages/AdminUsersPage.jsx";
+import AdminOrdersPage from "../pages/AdminOrdersPage.jsx";
 
 function PageRoutes() {
   return (
@@ -24,33 +32,40 @@ function PageRoutes() {
 
       <Route path="/products" element={<Products />} />
 
-      <Route path="/products/:id" element={<ProductDetails />} />
-
       <Route path="/product/:id" element={<ProductDetails />} />
-
-      <Route path="/wishlist" element={<Wishlist />} />
 
       <Route path="/Contact" element={<Contact />} />
 
       <Route path="/About" element={<About />} />
 
-      <Route path="/register" element={<Register />} />
+      {/* LOGIN AND REGISTER ROUTES */}
 
-      <Route path="/login" element={<Login />} />
+      <Route element={<PublicRoute />}>
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} />
+      </Route>
 
+      <Route path="*" element={<NotFound />} />
 
       {/* PROTECTED ROUTES */}
 
       <Route element={<ProtectedRoute />}>
-
         <Route path="/cart" element={<Cart />} />
-
+        <Route path="/wishlist" element={<Wishlist />} />
         <Route path="/checkout" element={<Checkout />} />
-
         <Route path="/order-success" element={<OrderSuccess />} />
-
         <Route path="/orders" element={<Orders />} />
+      </Route>
+    
+      <Route path="/admin/login" element={<AdminLogin />} />
 
+{/* PROTECTED ADMIN ROUTES */}
+      <Route element={<AdminProtectedRoute />}>
+         <Route path="/admin" element={<AdminDashboard />}>
+           <Route path="products" element={<AdminProducts />} />
+           <Route path="users" element={<AdminUsers />} />
+           <Route path="orders" element={<AdminOrdersPage />} />
+         </Route>
       </Route>
 
     </Routes>

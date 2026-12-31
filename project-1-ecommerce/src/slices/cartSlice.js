@@ -1,8 +1,15 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-// GET CART DATA FROM LOCALSTORAGE
-const savedCart = localStorage.getItem("cart");
+// GET CURRENT USER ID
+const savedUser = localStorage.getItem("loggedInUser");
+const userId = savedUser ? JSON.parse(savedUser)?.id : null;
 
+// GET CART DATA
+const savedCart = userId
+  ? localStorage.getItem(`cart_${userId}`)
+  : localStorage.getItem("guestCart");
+
+// INITIAL STATE
 const initialState = {
   cart: savedCart ? JSON.parse(savedCart) : [],
 };
@@ -21,7 +28,6 @@ const cartSlice = createSlice({
       const stock = Number(product.stock) || 0;
       const requestedQuantity = Number(product.quantity) || 1;
 
-      // CHECK STOCK
       if (stock <= 0) return;
 
       const existingProduct = state.cart.find(
@@ -29,13 +35,11 @@ const cartSlice = createSlice({
       );
 
       if (existingProduct) {
-        // DO NOT EXCEED AVAILABLE STOCK
         existingProduct.quantity = Math.min(
           existingProduct.quantity + requestedQuantity,
           stock
         );
       } else {
-        // ADD NEW PRODUCT WITH SELECTED QUANTITY
         state.cart.push({
           ...product,
           quantity: Math.min(requestedQuantity, stock),
@@ -76,10 +80,13 @@ const cartSlice = createSlice({
     clearCart: (state) => {
       state.cart = [];
     },
+
+    // LOAD CART
+    setCart: (state, action) => {
+      state.cart = action.payload;
+    },
   },
 });
-
-// EXPORT ACTIONS
 
 export const {
   addToCart,
@@ -87,6 +94,7 @@ export const {
   decreaseQuantity,
   removeFromCart,
   clearCart,
+  setCart,
 } = cartSlice.actions;
 
 export default cartSlice.reducer;

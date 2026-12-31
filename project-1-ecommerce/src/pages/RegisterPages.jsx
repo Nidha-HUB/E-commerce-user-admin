@@ -59,7 +59,7 @@ function Register() {
       navigate("/login");
 
     } catch (err) {
-      setMessage(err || "Registration failed");
+      setMessage(err.message || "Registration failed");
     }
   };
 

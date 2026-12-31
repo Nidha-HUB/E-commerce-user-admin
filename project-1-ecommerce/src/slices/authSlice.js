@@ -40,60 +40,126 @@ const initialState = {
   isAuthenticated: !!savedUser,
   loading: false,
   error: null,
+
+  cartMessage: "",
 };
 
 // AUTH SLICE
 const authSlice = createSlice({
+
   name: "auth",
+
   initialState,
 
   reducers: {
+
+    // LOGOUT
     logout: (state) => {
+
       state.user = null;
       state.isAuthenticated = false;
       state.error = null;
+      state.cartMessage = "";
 
       localStorage.removeItem("loggedInUser");
+
     },
+
+    // SET CART MESSAGE
+    setCartMessage: (state, action) => {
+
+      state.cartMessage = action.payload;
+
+    },
+
+    // CLEAR CART MESSAGE
+    clearCartMessage: (state) => {
+
+      state.cartMessage = "";
+
+    },
+
   },
 
   extraReducers: (builder) => {
+
     builder
 
-      // REGISTER
+      // REGISTER PENDING
       .addCase(register.pending, (state) => {
+
         state.loading = true;
         state.error = null;
+
       })
 
+      // REGISTER SUCCESS
       .addCase(register.fulfilled, (state) => {
-        state.loading = false;
+
+        state.loading = false; 
+          // automativcally not loginm
+
       })
 
+      // REGISTER ERROR
       .addCase(register.rejected, (state, action) => {
+
         state.loading = false;
         state.error = action.error.message;
+
       })
 
-      // LOGIN
+      // LOGIN PENDING
       .addCase(login.pending, (state) => {
+
         state.loading = true;
         state.error = null;
+        state.cartMessage = "";
+
       })
 
+      // LOGIN SUCCESS
       .addCase(login.fulfilled, (state, action) => {
+
         state.loading = false;
         state.user = action.payload;
         state.isAuthenticated = true;
+
+        // CHECK GUEST CART
+        const guestCart = localStorage.getItem("guestCart");
+
+        if (guestCart) {
+
+          const products = JSON.parse(guestCart);
+
+          if (products.length > 0) {
+
+            state.cartMessage =
+              "Your guest cart products have been successfully added to your cart!";
+
+          }
+
+        }
+
       })
 
+      // LOGIN ERROR
       .addCase(login.rejected, (state, action) => {
+
         state.loading = false;
         state.error = action.error.message;
+
       });
+
   },
+
 });
 
-export const { logout } = authSlice.actions;
+// EXPORT ACTIONS
+export const {
+  logout,
+  setCartMessage,
+  clearCartMessage
+} = authSlice.actions;
 
 export default authSlice.reducer;

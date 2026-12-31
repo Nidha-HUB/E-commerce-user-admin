@@ -93,10 +93,6 @@ export const placeOrder = createAsyncThunk(
 
       }
 
-      console.log("ORDER SUCCESS:", response.data);
-
-      console.log("UPDATED STOCK:", updatedProducts);
-
       return response.data;
 
     } catch (error) {

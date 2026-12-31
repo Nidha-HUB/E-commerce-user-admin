@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProducts } from "../slices/productSlice.js";
 import Card from "../components/card.jsx";
+import { setCartMessage } from "../slices/authSlice.js";
 
 function Products() {
 
@@ -11,8 +12,10 @@ function Products() {
     (state) => state.products
   );
 
+
   // SEARCH STATE
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
 
   // CATEGORY STATE
   const [category, setCategory] = useState("All");
@@ -26,16 +29,30 @@ function Products() {
   // PRODUCTS PER PAGE
   const productsPerPage = 6;
 
+  // FETCH PRODUCTS
   useEffect(() => {
     dispatch(fetchProducts());
   }, [dispatch]);
+
+  // DEBOUNCING
+  useEffect(() => {
+
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search);
+    }, 500);
+
+    return () => {
+      clearTimeout(timer);
+    };
+
+  }, [search]);
 
   // SEARCH + CATEGORY FILTER
   const filteredProducts = products.filter((product) => {
 
     const matchesSearch = product.name
       .toLowerCase()
-      .includes(search.toLowerCase());
+      .includes(debouncedSearch.toLowerCase());
 
     const matchesCategory =
       category === "All" || product.category === category;
@@ -76,30 +93,38 @@ function Products() {
   // RESET PAGE WHEN SEARCH / CATEGORY / SORT CHANGES
   useEffect(() => {
     setCurrentPage(1);
-  }, [search, category, sort]);
+  }, [debouncedSearch, category, sort]);
 
   // PREVIOUS PAGE
   const handlePrevious = () => {
+
     if (currentPage > 1) {
+
       setCurrentPage(currentPage - 1);
 
       window.scrollTo({
         top: 0,
         behavior: "smooth"
       });
+
     }
+
   };
 
   // NEXT PAGE
   const handleNext = () => {
+
     if (currentPage < totalPages) {
+
       setCurrentPage(currentPage + 1);
 
       window.scrollTo({
         top: 0,
         behavior: "smooth"
       });
+
     }
+
   };
 
   // LOADING
@@ -157,10 +182,9 @@ function Products() {
 
       </div>
 
-
       {/* SEARCH + FILTERS */}
 
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-4 mb-12 justify-center items-center">
+      <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 mb-12 items-center">
 
         {/* SEARCH */}
 
@@ -169,45 +193,38 @@ function Products() {
           placeholder="Search products..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full md:max-w-sm border border-[#e4d5c9] bg-white text-[#493832] p-3.5 rounded-full outline-none focus:border-[#b9877d] focus:ring-2 focus:ring-[#b9877d]/20 transition"
+          className="w-full border border-[#e4d5c9] bg-white text-[#493832] p-3.5 rounded-full outline-none focus:border-[#b9877d] focus:ring-2 focus:ring-[#b9877d]/20 transition"
         />
-
 
         {/* CATEGORY FILTER */}
 
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="w-full md:w-auto border border-[#e4d5c9] bg-white text-[#493832] p-3.5 rounded-full outline-none focus:border-[#b9877d] cursor-pointer"
+          className="w-full text-center border border-[#e4d5c9] bg-white text-[#493832] p-3.5 rounded-full outline-none focus:border-[#b9877d] focus:ring-2 focus:ring-[#b9877d]/20 cursor-pointer"
         >
-
           <option value="All">All Categories</option>
           <option value="Skincare">Skincare</option>
           <option value="Haircare">Haircare</option>
           <option value="Makeup">Makeup</option>
           <option value="Jewellery">Jewellery</option>
           <option value="Watches">Watches</option>
-
         </select>
-
 
         {/* PRICE SORTING */}
 
         <select
           value={sort}
           onChange={(e) => setSort(e.target.value)}
-          className="w-full md:w-auto border border-[#e4d5c9] bg-white text-[#493832] p-3.5 rounded-full outline-none focus:border-[#b9877d] cursor-pointer"
+          className="w-full text-center border border-[#e4d5c9] bg-white text-[#493832] p-3.5 rounded-full outline-none focus:border-[#b9877d] focus:ring-2 focus:ring-[#b9877d]/20 cursor-pointer"
         >
-
-          <option value="">Default Sorting</option>
-          <option value="low">Price: Low to High</option>
-          <option value="high">Price: High to Low</option>
-
+          <option value="">Price Sorting</option>
+          <option value="low">Low to High</option>
+          <option value="high">High to Low</option>
         </select>
 
       </div>
-
-
+      
       {/* PRODUCTS */}
 
       <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -241,7 +258,6 @@ function Products() {
 
       </div>
 
-
       {/* PREVIOUS AND NEXT BUTTONS */}
 
       {totalPages > 1 && (
@@ -258,11 +274,9 @@ function Products() {
             ← Previous
           </button>
 
-
           <span className="text-[#765149] font-medium text-sm">
             {currentPage} page of {totalPages}
           </span>
-
 
           {/* NEXT */}
 
@@ -279,9 +293,6 @@ function Products() {
       )}
 
     </div>
-
   );
-
 }
-
 export default Products;

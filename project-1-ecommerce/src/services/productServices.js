@@ -1,6 +1,6 @@
 import api from "./api.js";
 
-// Import all product images
+// Import existing product images
 const productImages = import.meta.glob(
   "../assets/products/*",
   {
@@ -10,32 +10,58 @@ const productImages = import.meta.glob(
   }
 );
 
+// GET CORRECT IMAGE
+const getImageUrl = (image) => {
+  if (image?.startsWith("http")) {
+    return image;
+  }
+
+  const imagePath = `../assets/products/${image}`;
+
+  return productImages[imagePath] || image;
+};
+
 // GET ALL PRODUCTS
 export const getProducts = async () => {
-  try {
-    // Get products from JSON Server
-    const response = await api.get("/products");
+  const response = await api.get("/products");
 
-    // Connect JSON image filename with actual image
-    const products = response.data.map((product) => {
+  const products = response.data.map((product) => ({
+    ...product,
 
-      const imageName = product.image;
+    // from db.json
+    imageName: product.image,
 
-      const imagePath = `../assets/products/${imageName}`;
+    // Actual image path for displaying
+    image: getImageUrl(product.image)
+  }));
 
-      const imageUrl = productImages[imagePath];
+  return products;
+};
 
-      return {
-        ...product,
-        image: imageUrl
-      };
+// ADD PRODUCT
+export const addProduct = async (productData) => {
+  const response = await api.post("/products", productData);
 
-    });
+  return {
+    ...response.data,
+    imageName: response.data.image,
+    image: getImageUrl(response.data.image)
+  };
+};
 
-    return products;
+// UPDATE PRODUCT
+export const editProduct = async (id, productData) => {
+  const response = await api.patch(`/products/${id}`, productData);
 
-  } catch (error) {
-    console.log("Error fetching products:", error);
-    throw error;
-  }
+  return {
+    ...response.data,
+    imageName: response.data.image,
+    image: getImageUrl(response.data.image)
+  };
+};
+
+// DELETE PRODUCT
+export const deleteProduct = async (id) => {
+  await api.delete(`/products/${id}`);
+  return id;
 };

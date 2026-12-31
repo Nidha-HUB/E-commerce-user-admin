@@ -40,7 +40,7 @@ function Login() {
       await dispatch(login(formData)).unwrap();
 
       // Login success
-      navigate("/");//replace
+      navigate("/", { replace: true });
     } catch (err) {
       // Login failed
       setMessage(

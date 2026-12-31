@@ -1,16 +1,22 @@
 import { useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 
 import { addToCart } from "../slices/cartSlice.js";
-import { addToWishlist } from "../slices/wishlistSlice.js";
+import { addToWishlist, removeFromWishlist } from "../slices/wishlistSlice.js";
 
 function ProductDetails() {
   const { id } = useParams();
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const { products } = useSelector((state) => state.products);
   const { wishlist } = useSelector((state) => state.wishlist);
+
+  // GET CART DATA
+  const cartItems = useSelector(
+    (state) => state.cart.cart
+  );
 
   const product = products.find(
     (item) => String(item.id) === String(id)
@@ -19,6 +25,11 @@ function ProductDetails() {
   const [quantity, setQuantity] = useState(1);
 
   const isWishlisted = wishlist.some(
+    (item) => item.id === product?.id
+  );
+
+  // CHECK PRODUCT IN CART
+  const isInCart = cartItems.some(
     (item) => item.id === product?.id
   );
 
@@ -47,6 +58,7 @@ function ProductDetails() {
     }
   };
 
+  // ADD TO CART
   const handleAddToCart = () => {
     if (isOutOfStock || quantity > stock) return;
 
@@ -56,6 +68,20 @@ function ProductDetails() {
         quantity: quantity,
       })
     );
+  };
+
+  // GO TO CART
+  const handleGoToCart = () => {
+    navigate("/cart");
+  };
+
+  // WISHLIST TOGGLE
+  const handleWishlist = () => {
+    if (isWishlisted) {
+      dispatch(removeFromWishlist(product.id));
+    } else {
+      dispatch(addToWishlist(product));
+    }
   };
 
   return (
@@ -179,7 +205,7 @@ function ProductDetails() {
           {/* WISHLIST BUTTON */}
 
           <button
-            onClick={() => dispatch(addToWishlist(product))}
+            onClick={handleWishlist}
             className="w-full border border-[#b9877d] text-[#b9877d] py-3 rounded-full mt-8 hover:bg-[#b9877d] hover:text-white transition duration-300"
           >
             <span className="text-xl">
@@ -187,19 +213,40 @@ function ProductDetails() {
             </span>
 
             <span className="ml-2 text-sm tracking-wide">
-              {isWishlisted ? "Added to Wishlist" : "Add to Wishlist"}
+              {isWishlisted ? "Remove from Wishlist" : "Add to Wishlist"}
             </span>
           </button>
 
-          {/* ADD TO CART BUTTON */}
+          {/* CART BUTTON */}
 
-          <button
-            onClick={handleAddToCart}
-            disabled={isOutOfStock}
-            className="bg-[#b9877d] text-white w-full py-3 rounded-full mt-4 hover:bg-[#765149] transition duration-300 tracking-wide text-sm disabled:bg-gray-300 disabled:cursor-not-allowed"
-          >
-            {isOutOfStock ? "Out of Stock" : "Add to Cart"}
-          </button>
+          {isOutOfStock ? (
+
+            <button
+              disabled
+              className="bg-gray-300 text-white w-full py-3 rounded-full mt-4 cursor-not-allowed"
+            >
+              Out of Stock
+            </button>
+
+          ) : isInCart ? (
+
+            <button
+              onClick={handleGoToCart}
+              className="bg-[#765149] text-white w-full py-3 rounded-full mt-4 hover:bg-[#b9877d] transition duration-300 tracking-wide text-sm"
+            >
+              Go to Cart
+            </button>
+
+          ) : (
+
+            <button
+              onClick={handleAddToCart}
+              className="bg-[#b9877d] text-white w-full py-3 rounded-full mt-4 hover:bg-[#765149] transition duration-300 tracking-wide text-sm"
+            >
+              Add to Cart
+            </button>
+
+          )}
 
         </div>
       </div>

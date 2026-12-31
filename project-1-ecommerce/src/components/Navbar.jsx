@@ -7,6 +7,10 @@ function Navbar() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
+  if (location.pathname.startsWith("/admin")) {
+   return null;
+  }
+
   const { isAuthenticated, user } = useSelector(
     (state) => state.auth
   );

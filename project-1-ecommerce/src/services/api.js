@@ -7,7 +7,6 @@ const api = axios.create({
 
 api.interceptors.response.use(
   (response) => {
-    console.log("SUCCESS:", response.status);
     return response;
   },
   (error) => {

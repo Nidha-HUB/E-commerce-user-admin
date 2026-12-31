@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { addToCart } from "../slices/cartSlice.js";
 
@@ -12,9 +13,24 @@ function Card({ product }) {
 
   const dispatch = useDispatch();
 
+  const navigate = useNavigate();
+
+  // MESSAGE STATE
+  const [message, setMessage] = useState("");
+
+  // GET USER DATA
+  const { user } = useSelector(
+    (state) => state.auth
+  );
+
   // GET WISHLIST DATA
   const { wishlist } = useSelector(
     (state) => state.wishlist
+  );
+
+  // GET CART DATA
+  const cartItems = useSelector(
+    (state) => state.cart.cart
   );
 
   // CHECK PRODUCT IN WISHLIST
@@ -22,11 +38,14 @@ function Card({ product }) {
     (item) => item.id === product.id
   );
 
+  const isInCart = cartItems.some(
+    (item) => item.id === product.id
+  );
+
   // WISHLIST TOGGLE
   const handleWishlist = (e) => {
 
     e.preventDefault();
-
     e.stopPropagation();
 
     if (isWishlisted) {
@@ -45,10 +64,43 @@ function Card({ product }) {
   const handleAddToCart = (e) => {
 
     e.preventDefault();
-
     e.stopPropagation();
 
+    // CLEAR PREVIOUS MESSAGE
+    setMessage("");
+
+    // ADD PRODUCT
     dispatch(addToCart(product));
+
+    // CHECK LOGIN STATUS
+    if (!user) {
+
+      setMessage(
+        "You are not logged in! Product saved to Guest Cart."
+      );
+
+    } else {
+
+      setMessage(
+        "Product added to your cart successfully!"
+      );
+
+    }
+
+    // CLEAR MESSAGE AFTER 3 SECONDS
+    setTimeout(() => {
+      setMessage("");
+    }, 3000);
+
+  };
+
+  // GO TO CART
+  const handlegotoCart = (e) => {
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    navigate("/cart");
 
   };
 
@@ -118,13 +170,48 @@ function Card({ product }) {
 
         {/* ADD TO CART BUTTON */}
 
-        <button
-          onClick={handleAddToCart}
-          disabled={product.stock <= 0}
-          className="w-full bg-[#b9877d] text-white py-3 rounded-full mt-5 hover:bg-[#765149] transition duration-300 tracking-wide text-sm disabled:bg-gray-300 disabled:cursor-not-allowed"
-        >
-          {product.stock <= 0 ? "Out of Stock" : "Add to Cart"}
-        </button>
+        {product.stock <= 0 ? (
+
+          <button
+            disabled
+            className="w-full bg-gray-300 text-white py-3 rounded-full mt-5 cursor-not-allowed"
+          >
+            Out of Stock
+          </button>
+
+        ) : isInCart ? (
+
+          <button
+            onClick={handlegotoCart}
+            className="w-full bg-[#765149] text-white py-3 rounded-full mt-5 hover:bg-[#b9877d] transition duration-300 tracking-wide text-sm"
+          >
+            Go to Cart
+          </button>
+
+        ) : (
+
+          <button
+            onClick={handleAddToCart}
+            className="w-full bg-[#b9877d] text-white py-3 rounded-full mt-5 hover:bg-[#765149] transition duration-300 tracking-wide text-sm"
+          >
+            Add to Cart
+          </button>
+
+        )}
+
+        {/* SUCCESS / WARNING MESSAGE */}
+
+        {message && (
+
+          <p className={`text-sm text-center mt-3 font-medium ${
+            !user
+              ? "text-orange-600"
+              : "text-green-700"
+          }`}>
+            {message}
+          </p>
+
+        )}
 
       </div>
 
